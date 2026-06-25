@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Shortcuts Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        section { padding: 20px; margin: 10px; border: 1px solid #ddd; }
+        .active { background-color: #e6f7ff; border-color: #1890ff; }
+        #keyDisplay { margin: 20px; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <div id="keyDisplay">Press H, A, or C to navigate</div>
+    
+    <section id="home" class="active">
+        <h2>Home</h2>
+        <p>Welcome to the home section.</p>
+    </section>
+    
+    <section id="about">
+        <h2>About</h2>
+        <p>This is the about section.</p>
+    </section>
+    
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>This is the contact section.</p>
+    </section>
+
+    <script>
+        document.addEventListener("keydown", function(e) {
+            const keyDisplay = document.getElementById("keyDisplay");
+            const sections = document.querySelectorAll("section");
+
+            keyDisplay.textContent = `Key pressed: ${e.key.toUpperCase()}`;
+
+            sections.forEach(section => section.classList.remove("active"));
+            
+            if (e.key.toLowerCase() === "h" || (e.ctrlKey && e.key === "1")) {
+                document.getElementById("home").classList.add("active");
+            } else if (e.key.toLowerCase() === "a" || (e.ctrlKey && e.key === "2")) {
+                document.getElementById("about").classList.add("active");
+            } else if (e.key.toLowerCase() === "c" || (e.ctrlKey && e.key === "3")) {
+                document.getElementById("contact").classList.add("active");
+            }
+        });
+    </script>
+</body>
+</html>
